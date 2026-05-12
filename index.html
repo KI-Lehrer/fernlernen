@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video im Unterricht — Lernprodukt PICTS-Lehrgang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f7f5f0;
+  --bg2:       #edeae3;
+  --bg3:       #e2dfd6;
+  --surface:   #ffffff;
+  --border:    rgba(0,0,0,0.08);
+  --border2:   rgba(0,0,0,0.15);
+  --text:      #1a1814;
+  --text2:     #5a5650;
+  --text3:     #9a9590;
+  --ink:       #2b2720;
+  --accent:    #c4622d;
+  --accent2:   #a04e22;
+  --accent-bg: rgba(196,98,45,0.08);
+  --teal:      #2a7d6f;
+  --teal-bg:   rgba(42,125,111,0.08);
+  --blue:      #2d5fa0;
+  --blue-bg:   rgba(45,95,160,0.08);
+  --amber:     #b07d20;
+  --amber-bg:  rgba(176,125,32,0.09);
+  --serif:     'Fraunces', Georgia, serif;
+  --sans:      'DM Sans', system-ui, sans-serif;
+  --r:         10px;
+  --rlg:       16px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.65; font-size: 16px; overflow-x: hidden; }
+
+/* ── NAV ─────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(247,245,240,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border); height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+}
+.nav-brand { font-family: var(--serif); font-size: 17px; color: var(--ink); text-decoration: none; font-weight: 400; display: flex; align-items: center; gap: 10px; }
+.nav-brand .pip { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.nav-links { display: flex; gap: 2px; }
+.nav-links a { font-size: 13px; color: var(--text2); text-decoration: none; padding: 5px 11px; border-radius: 6px; transition: all .18s; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--bg2); }
+.nav-pill { font-size: 12px; font-weight: 500; background: var(--accent); color: #fff; padding: 6px 14px; border-radius: 20px; text-decoration: none; transition: background .2s; }
+.nav-pill:hover { background: var(--accent2); }
+
+/* ── HERO ────────────────────────────── */
+.hero { padding: 9rem 2rem 5rem; max-width: 860px; margin: 0 auto; }
+.hero-context {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 5px 14px 5px 8px;
+  font-size: 12px; color: var(--text2); margin-bottom: 2rem;
+}
+.hero-context .dot { width: 20px; height: 20px; border-radius: 50%; background: var(--accent-bg); display: flex; align-items: center; justify-content: center; font-size: 10px; }
+h1 { font-family: var(--serif); font-size: clamp(2.4rem, 5.5vw, 3.8rem); font-weight: 300; line-height: 1.18; color: var(--ink); margin-bottom: 1.5rem; }
+h1 em { font-style: italic; color: var(--accent); }
+h1 strong { font-weight: 600; }
+.hero-lead { font-size: 18px; color: var(--text2); font-weight: 300; max-width: 620px; line-height: 1.75; margin-bottom: 2.5rem; }
+.hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.meta-item { font-size: 13px; color: var(--text3); display: flex; align-items: center; gap: 6px; }
+.meta-item::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+/* ── SITUATION BANNER ────────────────── */
+.situation {
+  background: var(--ink); color: #e8e4dc;
+  padding: 4rem 2rem; margin: 0;
+}
+.situation-inner { max-width: 860px; margin: 0 auto; }
+.situation-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+.situation h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 300; color: #e8e4dc; margin-bottom: 1.25rem; line-height: 1.3; }
+.situation-text { font-size: 15px; color: rgba(232,228,220,0.75); line-height: 1.8; max-width: 680px; }
+.situation-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.5rem; }
+.sit-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r); padding: 1.25rem;
+  transition: background .2s;
+}
+.sit-card.active-theme { background: rgba(196,98,45,0.2); border-color: rgba(196,98,45,0.4); }
+.sit-card-num { font-size: 11px; font-weight: 500; color: rgba(232,228,220,0.4); margin-bottom: 6px; }
+.sit-card-title { font-size: 14px; font-weight: 500; color: #e8e4dc; margin-bottom: 4px; }
+.sit-card-desc { font-size: 12px; color: rgba(232,228,220,0.55); line-height: 1.55; }
+.sit-card.active-theme .sit-card-num { color: var(--accent); }
+.chosen-badge { display: inline-block; font-size: 10px; font-weight: 500; background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 10px; margin-top: 6px; }
+
+/* ── SECTIONS ────────────────────────── */
+section { padding: 5.5rem 2rem; }
+.container { max-width: 860px; margin: 0 auto; }
+.section-eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: .75rem; }
+h2 { font-family: var(--serif); font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 300; color: var(--ink); line-height: 1.2; margin-bottom: 1rem; }
+h2 em { font-style: italic; }
+.section-intro { font-size: 16px; color: var(--text2); max-width: 580px; line-height: 1.75; margin-bottom: 3rem; font-weight: 300; }
+.divider { height: 1px; background: var(--border); }
+
+/* ── REFLEXION ───────────────────────── */
+.reflexion-wrap {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--rlg);
+  overflow: hidden; margin-bottom: 2rem;
+}
+.reflexion-head {
+  background: var(--accent); padding: 1.25rem 1.75rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.reflexion-head-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.reflexion-head h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; color: #fff; }
+.reflexion-body { padding: 1.75rem; }
+.reflexion-body p { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 1rem; }
+.reflexion-body p:last-child { margin-bottom: 0; }
+.reflexion-body p em { font-style: italic; color: var(--text); }
+.reflexion-body strong { font-weight: 500; color: var(--ink); }
+
+/* ── CARDS ───────────────────────────── */
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rlg); padding: 1.5rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.card:hover { border-color: var(--border2); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+.card-icon { font-size: 22px; margin-bottom: 1rem; }
+.card h3 { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: .4rem; }
+.card p { font-size: 13px; color: var(--text2); line-height: 1.65; }
+.tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px; margin-top: .75rem; }
+.tag-accent { background: var(--accent-bg); color: var(--accent2); }
+.tag-teal { background: var(--teal-bg); color: var(--teal); }
+.tag-blue { background: var(--blue-bg); color: var(--blue); }
+.tag-amber { background: var(--amber-bg); color: var(--amber); }
+
+/* ── BLOOM ───────────────────────────── */
+.bloom-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rlg); padding: 1.5rem; }
+.bloom-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.bloom-row:last-child { border-bottom: none; }
+.bloom-num { width: 24px; height: 24px; border-radius: 50%; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bloom-lbl { width: 100px; font-size: 13px; color: var(--text); flex-shrink: 0; }
+.bloom-bar-bg { flex: 1; height: 20px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
+.bloom-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 500; color: #fff; white-space: nowrap; }
+.bloom-note { font-size: 11px; color: var(--text3); width: 90px; text-align: right; flex-shrink: 0; }
+
+/* ── TIMELINE ────────────────────────── */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before { content: ''; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 1px; background: var(--border2); }
+.tl-item { position: relative; padding-bottom: 2rem; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot { position: absolute; left: -2rem; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--accent); }
+.tl-head { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: .35rem; }
+.tl-body { font-size: 13px; color: var(--text2); line-height: 1.7; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: .6rem; }
+.chip { font-size: 11px; padding: 2px 8px; border-radius: 12px; background: var(--bg2); color: var(--text3); border: 1px solid var(--border); }
+
+/* ── CHECKLIST ───────────────────────── */
+.checklist { list-style: none; }
+.checklist li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text2); line-height: 1.6; }
+.checklist li:last-child { border-bottom: none; }
+.ci { width: 18px; height: 18px; border-radius: 50%; font-size: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.ci-ok { background: var(--teal-bg); color: var(--teal); }
+.ci-warn { background: var(--amber-bg); color: var(--amber); }
+.ci-bad { background: rgba(180,50,50,.1); color: #b43232; }
+
+/* ── TOOL GRID ───────────────────────── */
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: .9rem; }
+.tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.1rem 1.25rem; transition: border-color .2s; }
+.tool-card:hover { border-color: var(--border2); }
+.tool-name { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+.tool-desc { font-size: 12px; color: var(--text2); line-height: 1.5; margin-bottom: .6rem; }
+.tool-meta { display: flex; justify-content: space-between; font-size: 11px; }
+.free { color: var(--teal); font-weight: 500; }
+.paid { color: var(--amber); font-weight: 500; }
+.plat { color: var(--text3); }
+
+/* ── FAQ ACCORDION ───────────────────── */
+.acc-item { border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 7px; overflow: hidden; }
+.acc-head { padding: 13px 16px; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: var(--surface); transition: background .15s; user-select: none; }
+.acc-head:hover { background: var(--bg); }
+.acc-arrow { color: var(--text3); font-size: 13px; transition: transform .25s; }
+.acc-item.open .acc-arrow { transform: rotate(180deg); }
+.acc-body { max-height: 0; overflow: hidden; transition: max-height .3s ease; background: var(--bg); }
+.acc-inner { padding: 14px 16px; font-size: 13px; color: var(--text2); line-height: 1.75; }
+
+/* ── QUOTE ───────────────────────────── */
+.quote {
+  border-left: 3px solid var(--accent); padding: 1.1rem 1.4rem;
+  background: var(--accent-bg); border-radius: 0 var(--r) var(--r) 0;
+  margin: 1.5rem 0;
+}
+.quote p { font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--ink); line-height: 1.6; }
+.quote cite { font-size: 12px; color: var(--text3); display: block; margin-top: .4rem; font-style: normal; }
+
+/* ── TEAM TRANSFER ───────────────────── */
+.transfer-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.transfer-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--rlg);
+  padding: 1.5rem; position: relative; overflow: hidden;
+  transition: border-color .2s, box-shadow .2s;
+}
+.transfer-card:hover { border-color: var(--border2); box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+.transfer-card::before { content: attr(data-num); position: absolute; top: 1rem; right: 1.25rem; font-family: var(--serif); font-size: 3rem; font-weight: 300; color: var(--bg2); line-height: 1; }
+.transfer-card h3 { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: .6rem; }
+.transfer-card p { font-size: 13px; color: var(--text2); line-height: 1.65; }
+.transfer-card .tl { font-size: 11px; font-weight: 500; color: var(--accent2); margin-top: .9rem; display: flex; align-items: center; gap: 5px; }
+.transfer-card .tl::before { content: ''; width: 3px; height: 3px; border-radius: 50%; background: var(--accent); }
+
+/* ── RESOURCE GRID ───────────────────── */
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.resource-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.25rem; text-decoration: none; display: block; transition: all .2s; }
+.resource-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+.res-cat { font-size: 11px; font-weight: 500; letter-spacing: .05em; color: var(--accent); margin-bottom: 5px; }
+.res-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+.res-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.res-link { font-size: 12px; color: var(--accent); margin-top: 8px; }
+
+/* ── INFO BOX ────────────────────────── */
+.info-box { border-radius: var(--r); padding: 1rem 1.25rem; margin: 1rem 0; font-size: 14px; line-height: 1.7; }
+.info-box-teal { background: var(--teal-bg); color: var(--teal); border-left: 3px solid var(--teal); border-radius: 0 var(--r) var(--r) 0; }
+.info-box-amber { background: var(--amber-bg); color: var(--amber); border-left: 3px solid var(--amber); border-radius: 0 var(--r) var(--r) 0; }
+.info-box-accent { background: var(--accent-bg); color: var(--accent2); border-left: 3px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; }
+
+/* ── FOOTER ──────────────────────────── */
+footer { background: var(--ink); color: rgba(232,228,220,0.6); padding: 3rem 2rem; text-align: center; }
+.footer-brand { font-family: var(--serif); font-size: 1.4rem; color: #e8e4dc; margin-bottom: .4rem; font-weight: 300; }
+.footer-sub { font-size: 13px; margin-bottom: .75rem; }
+.footer-meta { font-size: 12px; opacity: .5; }
+
+/* ── ANIMATIONS ──────────────────────── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.fade { animation: fadeUp .55s ease both; }
+.d1 { animation-delay: .08s; } .d2 { animation-delay: .18s; } .d3 { animation-delay: .3s; }
+
+/* ── RESPONSIVE ──────────────────────── */
+@media (max-width: 700px) {
+  .two-col, .three-col, .situation-grid, .transfer-cards { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  h1 { font-size: 2.1rem; }
+  section { padding: 4rem 1.25rem; }
+  .bloom-note { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#top"><span class="pip"></span> Video im Unterricht</a>
+  <div class="nav-links">
+    <a href="#ausgangslage">Ausgangslage</a>
+    <a href="#reflexion">Meine Reflexion</a>
+    <a href="#didaktik">Didaktik</a>
+    <a href="#praxis">Praxis</a>
+    <a href="#tools">Tools</a>
+    <a href="#datenschutz">Datenschutz</a>
+    <a href="#team">Teamtransfer</a>
+  </div>
+  <a href="#team" class="nav-pill">Zum Team →</a>
+</nav>
+
+<!-- HERO -->
+<div id="top"></div>
+<div class="hero">
+  <div class="hero-context fade">
+    <div class="dot">📋</div>
+    Lernprodukt · PICTS-Lehrgang FHNW · Challenge 2
+  </div>
+  <h1 class="fade d1"><em>Video</em> als<br>Unterrichtsmedium —<br><strong>Analyse, Reflexion</strong><br>und Handlungsempfehlungen</h1>
+  <p class="hero-lead fade d2">Dieses Lernprodukt verarbeitet die Aufgabenstellung rund um ein konkretes Filmprojekt in unserer Schule. Es verbindet didaktische Grundlagen mit persönlicher Auseinandersetzung und konkreten Empfehlungen für das Team.</p>
+  <div class="hero-meta fade d3">
+    <span class="meta-item">Verfasst von Sascha Lüscher, PICTS</span>
+    <span class="meta-item">Primarschule Rothrist</span>
+    <span class="meta-item">Gewähltes Thema: Video als Unterrichtsmedium</span>
+    <span class="meta-item">2026</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- AUSGANGSLAGE -->
+<div class="situation" id="ausgangslage">
+  <div class="situation-inner">
+    <div class="situation-label">Die Ausgangslage</div>
+    <h2>Eine Lehrperson publiziert Schülerfilme auf YouTube</h2>
+    <p class="situation-text">Eine Kollegin hat mit ihrer Klasse ein grösseres Filmprojekt durchgeführt und die fertigen Filme auf YouTube hochgeladen — mit dem Ziel, dass Eltern einen Einblick in den Unterrichtsalltag und die Lernprodukte der Schülerinnen und Schüler erhalten. Diese Situation berührt vier verschiedene Themenfelder, die unterschiedliche Handlungsoptionen für uns als PICTS-Verantwortliche eröffnen.</p>
+    <div class="situation-grid">
+      <div class="sit-card">
+        <div class="sit-card-num">Thema 01</div>
+        <div class="sit-card-title">Urheberrecht</div>
+        <div class="sit-card-desc">Musik, Bilder, Texte im Film — welche Rechte gelten beim Publizieren?</div>
+      </div>
+      <div class="sit-card active-theme">
+        <div class="sit-card-num">Thema 02</div>
+        <div class="sit-card-title">Video als Unterrichtsmedium</div>
+        <div class="sit-card-desc">Welchen didaktischen Mehrwert hat das Filmprojekt? Was braucht es für guten Videoeinsatz?</div>
+        <span class="chosen-badge">Unser Thema ↗</span>
+      </div>
+      <div class="sit-card">
+        <div class="sit-card-num">Thema 03</div>
+        <div class="sit-card-title">Datenschutz</div>
+        <div class="sit-card-desc">Minderjährige auf YouTube — was ist rechtlich zulässig und was nicht?</div>
+      </div>
+      <div class="sit-card">
+        <div class="sit-card-num">Thema 04</div>
+        <div class="sit-card-title">Lebensweltbezug</div>
+        <div class="sit-card-desc">Wie schliessen Videoformate an die Medienwelt der SuS an?</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MEINE REFLEXION -->
+<section id="reflexion">
+  <div class="container">
+    <div class="section-eyebrow">Persönliche Auseinandersetzung</div>
+    <h2>Meine <em>Reflexion</em> zur Situation</h2>
+    <p class="section-intro">Was ich beim Durchdenken dieser Ausgangslage gelernt, überprüft und neu eingeordnet habe — als PICTS und als Lehrperson.</p>
+
+    <div class="reflexion-wrap">
+      <div class="reflexion-head">
+        <div class="reflexion-head-icon">💡</div>
+        <h3>Was mich an dieser Situation beschäftigt hat</h3>
+      </div>
+      <div class="reflexion-body">
+        <p>Meine erste Reaktion beim Lesen der Ausgangslage war: <em>«Das kenne ich. Das passiert bei uns auch.»</em> Eine Lehrperson handelt gut gemeint — sie möchte Eltern einen Einblick geben, die Lernprodukte sichtbar machen. Und trotzdem öffnet sie damit eine Reihe von Fragen, die sie möglicherweise nicht vollständig durchdacht hat.</p>
+        <p>Als PICTS ist das für mich eine klassische Situation: Es geht nicht darum, jemandem einen Fehler vorzuwerfen. Es geht darum, <strong>gemeinsam eine bessere Lösung zu finden</strong> — und dabei so wenig Hürden wie möglich aufzubauen. Wenn ich als erste Reaktion mit einer Datenschutzliste anrücke, verliere ich das Vertrauen. Wenn ich gar nichts sage, entsteht langfristig ein Problem.</p>
+        <p>Was mich beim Vertiefen in das Thema wirklich überrascht hat: Wie hoch der <strong>didaktische Mehrwert von Videoproduktion</strong> tatsächlich ist — wenn sie richtig eingebettet wird. Bloom-Stufe 6, Kooperation, Sprachkompetenz, Medienkritik — das ist nicht nur ein technisches Projekt, das ist substanzielle Lernzeit. Das hätte ich so pointiert vorher nicht sagen können.</p>
+        <p>Was ich mir für die Zukunft wünsche: Dass unsere Schule eine <strong>klare, niederschwellige Haltung</strong> zu Videoveröffentlichungen entwickelt — nicht als Verbot, sondern als Orientierung. Dafür braucht es keine langen Weisungen, sondern ein einfaches Merkblatt und ein gutes Gespräch im Team.</p>
+      </div>
+    </div>
+
+    <div class="reflexion-wrap">
+      <div class="reflexion-head">
+        <div class="reflexion-head-icon">🔗</div>
+        <h3>Querblick: Die anderen drei Themen sind nicht trennbar</h3>
+      </div>
+      <div class="reflexion-body">
+        <p>Auch wenn unser Thema <em>Video als Unterrichtsmedium</em> ist, war es unmöglich, die anderen drei Themen auszublenden. Sie hängen direkt zusammen:</p>
+        <p><strong>Datenschutz</strong> ist keine separate Frage — er bestimmt, ob und wie ein Video veröffentlicht werden darf. Ohne Einwilligung der Eltern ist der YouTube-Upload für Minderjährige ein Problem, egal wie didaktisch wertvoll das Filmprojekt war.</p>
+        <p><strong>Urheberrecht</strong> betrifft jeden Film, der Musik, Bilder oder Texte enthält. Auch Schulfilme sind nicht automatisch von Urheberrecht ausgenommen, sobald sie online publiziert werden. Creative-Commons-Lizenzen sind der Weg — aber nur, wenn Lehrpersonen wissen, wie sie funktionieren.</p>
+        <p><strong>Lebensweltbezug</strong> erklärt, warum das Projekt überhaupt so motivierend wirkt: SuS produzieren das, was sie täglich konsumieren. YouTube ist für sie kein «fremdes» Medium — es ist ihr Alltagsraum. Das gibt dem Projekt eine intrinsische Relevanz, die kein Lehrmittel von aussen geben könnte.</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>«Videos produzieren ist nicht Informatik — es ist Sprache, Struktur, Kooperation und Selbstwirksamkeit in einem Projekt.»</p>
+      <cite>— Persönliche Erkenntnis aus dieser Auseinandersetzung</cite>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DIDAKTIK -->
+<section id="didaktik" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-eyebrow">Didaktische Grundlagen</div>
+    <h2>Video ist nicht gleich <em>Video</em></h2>
+    <p class="section-intro">Der Mehrwert hängt nicht vom Medium ab, sondern davon, wie es in den Lernprozess eingebettet wird. Hier der Überblick über die wichtigsten Videotypen im Unterricht.</p>
+
+    <div class="three-col" style="margin-bottom: 3rem;">
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <h3>Erklärvideos</h3>
+        <p>SuS entwickeln Skript, Struktur und Erklärung selbst. Höchste kognitive Aktivierung. Direkt verankert in der Ausgangssituation der Kollegin.</p>
+        <span class="tag tag-accent">Bloom Stufe 5–6</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">📺</div>
+        <h3>Inputvideos</h3>
+        <p>Lehrperson oder externe Quelle (SRF mySchool, Khan Academy) liefert Lernstoff. Ideal für Differenzierung und selbstgesteuertes Wiederholen.</p>
+        <span class="tag tag-teal">Bloom Stufe 1–3</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">📽️</div>
+        <h3>Dokumentation</h3>
+        <p>SuS halten Experimente oder Entwicklungen per Video fest. Schult Beobachtung, Dokumentation und Medienkritik.</p>
+        <span class="tag tag-blue">Bloom Stufe 3–4</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>Feedbackvideos</h3>
+        <p>Lehrpersonen geben Rückmeldungen per Videobotschaft — persönlicher als Text, asynchron zugänglich. Besonders bei Portfolio-Aufgaben wirkungsvoll.</p>
+        <span class="tag tag-blue">LP → SuS</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎭</div>
+        <h3>Stop-Motion</h3>
+        <p>Einzelbilder werden zu Filmsequenzen. Verbindet kreatives Gestalten mit narrativem Denken. Mit CapCut oder Stop Motion Studio sofort machbar.</p>
+        <span class="tag tag-teal">Kreativ & narrativ</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>Live-Mitschnitt</h3>
+        <p>Präsentationen werden aufgezeichnet und anschliessend reflektiert. Fördert Selbstwahrnehmung und Kommunikationsfähigkeit.</p>
+        <span class="tag tag-amber">Reflexion & Meta</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-family: var(--serif); font-size: 1.3rem; color: var(--ink); margin-bottom: .8rem; font-weight: 400;">Kognitive Tiefe nach Bloom</h3>
+        <p style="font-size: 14px; color: var(--text2); line-height: 1.75; margin-bottom: 1rem;">Videos <em>konsumieren</em> aktiviert tiefe Bloom-Stufen. Videos <em>produzieren</em> — wie im Filmprojekt der Kollegin — erreicht die höchsten Stufen. Der Lerngewinn liegt nicht im fertigen Film, sondern im Prozess des Erstellens.</p>
+        <div class="info-box info-box-accent">
+          Das Filmprojekt der Kollegin operiert auf Bloom-Stufe 6 — das ist keine Bastelarbeit, sondern kognitiv anspruchsvolle Lernarbeit. Das sollten wir im Team klar benennen.
+        </div>
+        <p style="font-size: 13px; color: var(--text2); line-height: 1.7; margin-top: 1rem;"><strong style="color: var(--ink);">LP21-Kompetenzen:</strong> MI 1.2, MI 2.2, MI 3.1, MI 3.2 — dazu überfachliche Kompetenzen in Kooperation, Selbstorganisation und Reflexionsfähigkeit.</p>
+      </div>
+      <div class="bloom-wrap">
+        <div class="bloom-row">
+          <div class="bloom-num" style="background: var(--bg2); color: var(--text3);">1</div>
+          <div class="bloom-lbl">Erinnern</div>
+          <div class="bloom-bar-bg"><div class="bloom-bar" style="width:28%; background:#c8c4bc;">schauen</div></div>
+          <div class="bloom-note">konsumieren</div>
+        </div>
+        <div class="bloom-row">
+          <div class="bloom-num" style="background: var(--bg2); color: var(--text3);">2</div>
+          <div class="bloom-lbl">Verstehen</div>
+          <div class="bloom-bar-bg"><div class="bloom-bar" style="width:40%; background:#b0aca4;">zusammenfassen</div></div>
+          <div class="bloom-note">konsumieren</div>
+        </div>
+        <div class="bloom-row">
+          <div class="bloom-num" style="background: var(--blue-bg); color: var(--blue);">3</div>
+          <div class="bloom-lbl">Anwenden</div>
+          <div class="bloom-bar-bg"><div class="bloom-bar" style="width:54%; background:#2d5fa0;">nachbauen</div></div>
+          <div class="bloom-note">aktiv</div>
+        </div>
+        <div class="bloom-row">
+          <div class="bloom-num" style="background: var(--blue-bg); color: var(--blue);">4</div>
+          <div class="bloom-lbl">Analysieren</div>
+          <div class="bloom-bar-bg"><div class="bloom-bar" style="width:67%; background:#244e86;">Skript schreiben</div></div>
+          <div class="bloom-note">aktiv</div>
+        </div>
+        <div class="bloom-row">
+          <div class="bloom-num" style="background: var(--teal-bg); color: var(--teal);">5</div>
+          <div class="bloom-lbl">Beurteilen</div>
+          <div class="bloom-bar-bg"><div class="bloom-bar" style="width:82%; background:#2a7d6f;">Peer-Feedback</div></div>
+          <div class="bloom-note" style="color: var(--teal);">produzieren ✦</div>
+        </div>
+        <div class="bloom-row">
+          <div class="bloom-num" style="background: var(--accent-bg); color: var(--accent);">6</div>
+          <div class="bloom-lbl">Erschaffen</div>
+          <div class="bloom-bar-bg"><div class="bloom-bar" style="width:100%; background: var(--accent);">Film produzieren ★</div></div>
+          <div class="bloom-note" style="color: var(--accent);">produzieren ✦</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRAXIS -->
+<section id="praxis">
+  <div class="container">
+    <div class="section-eyebrow">Praxisleitfaden</div>
+    <h2>Meine Empfehlung an die <em>Kollegin</em></h2>
+    <p class="section-intro">Wenn ich die Kollegin beraten würde: Hier sind die sechs Phasen, die ich ihr für künftige Filmprojekte empfehlen würde — und die wichtigsten Punkte, die sie beim nächsten Mal anders angehen sollte.</p>
+
+    <div class="info-box info-box-amber" style="margin-bottom: 2.5rem;">
+      <strong>Zur aktuellen Situation:</strong> Das Filmprojekt ist didaktisch wertvoll und gut gemeint. Für die bereits hochgeladenen Videos empfehle ich, die Sichtbarkeit sofort auf «nicht gelistet» zu setzen und nachträglich schriftliche Einwilligungen der Eltern einzuholen. Für künftige Projekte gilt der folgende Leitfaden.
+    </div>
+
+    <div class="two-col" style="gap: 3rem;">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot">1</div>
+          <div class="tl-head">Vorbereitung & Klärung</div>
+          <div class="tl-body">Lernziele definieren, Elterneinwilligung einholen, Datenschutz-Entscheid treffen (öffentlich / nicht gelistet / schulintern), Rollen planen.</div>
+          <div class="chips"><span class="chip">Einwilligung zuerst</span><span class="chip">Sichtbarkeit klären</span><span class="chip">Schulleitung informieren</span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">2</div>
+          <div class="tl-head">Konzept & Drehbuch</div>
+          <div class="tl-body">SuS entwickeln Inhalt, Struktur und Skript selbst. Diese Phase ist die lernreichste — hier findet die vertiefte fachliche Auseinandersetzung statt.</div>
+          <div class="chips"><span class="chip">Bloom Stufe 5–6</span><span class="chip">Skript</span><span class="chip">Storyboard</span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">3</div>
+          <div class="tl-head">Produktion</div>
+          <div class="tl-body">Drehen, vertonen, animieren. iPad genügt völlig. Auf Tonqualität achten — schlechter Ton ruiniert ein gutes Video mehr als schlechtes Bild.</div>
+          <div class="chips"><span class="chip">iPad / iPhone</span><span class="chip">Ton</span><span class="chip">Licht</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot">4</div>
+          <div class="tl-head">Postproduktion</div>
+          <div class="tl-body">Schnitt mit CapCut oder iMovie. Musik ausschliesslich aus CC-Quellen oder YouTube Audio Library. Kein kommerzieller Song — auch nicht «nur kurz».</div>
+          <div class="chips"><span class="chip">CapCut</span><span class="chip">iMovie</span><span class="chip">CC-Musik</span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">5</div>
+          <div class="tl-head">Peer-Feedback & Überarbeitung</div>
+          <div class="tl-body">Screening in der Klasse mit strukturierten Kriterien (Inhalt, Verständlichkeit, Technik). Eine Überarbeitungsrunde wertet das Endprodukt enorm auf.</div>
+          <div class="chips"><span class="chip">Peer-Feedback</span><span class="chip">Kriterien</span><span class="chip">Iteration</span></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">6</div>
+          <div class="tl-head">Veröffentlichung & Reflexion</div>
+          <div class="tl-body">Veröffentlichen als bewussten Lernakt gestalten: Für wen? Wozu? Was bedeutet Öffentlichkeit im Netz? Die Reflexionsphase ist Medienbildung pur — nie weglassen.</div>
+          <div class="chips"><span class="chip">Publikum bewusst wählen</span><span class="chip">Reflexionskreis</span><span class="chip">Medienbildung</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKLISTE -->
+    <div style="margin-top: 3rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--rlg); padding: 1.75rem;">
+      <h3 style="font-family: var(--serif); font-size: 1.25rem; color: var(--ink); margin-bottom: 1.25rem; font-weight: 400;">Checkliste vor der nächsten Veröffentlichung</h3>
+      <div class="two-col" style="gap: 1rem;">
+        <ul class="checklist">
+          <li><div class="ci ci-ok">☐</div><div>Schriftliche Einwilligung aller Erziehungsberechtigten vorhanden</div></li>
+          <li><div class="ci ci-ok">☐</div><div>Sichtbarkeit auf YouTube auf «nicht gelistet» gesetzt</div></li>
+          <li><div class="ci ci-ok">☐</div><div>Musik und Bilder CC-lizenziert oder selbst erstellt</div></li>
+          <li><div class="ci ci-ok">☐</div><div>Lernziele klar kommuniziert und mit Videotyp verbunden</div></li>
+        </ul>
+        <ul class="checklist">
+          <li><div class="ci ci-ok">☐</div><div>Rollen im Team dokumentiert (Kamera, Ton, Regie, Schnitt)</div></li>
+          <li><div class="ci ci-ok">☐</div><div>Beurteilungskriterien vor der Produktion transparent gemacht</div></li>
+          <li><div class="ci ci-ok">☐</div><div>Peer-Feedback-Runde eingeplant</div></li>
+          <li><div class="ci ci-ok">☐</div><div>Reflexionsphase nach Veröffentlichung fest im Plan</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOOLS -->
+<section id="tools" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-eyebrow">Tool-Übersicht</div>
+    <h2>Die richtigen <em>Werkzeuge</em></h2>
+    <p class="section-intro">Kein Tool ist für alles geeignet. Hier eine kommentierte Übersicht sortiert nach Anwendungsfall — mit Blick auf unsere Schulinfrastruktur (iPad, M365).</p>
+
+    <h3 style="font-size: 13px; color: var(--text3); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .9rem;">✂️ Schnitt & Produktion</h3>
+    <div class="tool-grid" style="margin-bottom: 2.5rem;">
+      <div class="tool-card">
+        <div class="tool-name">CapCut</div>
+        <div class="tool-desc">Schnitt, automatische Untertitel, Effekte. Beliebt bei SuS. Erfordert Account-Erstellung.</div>
+        <div class="tool-meta"><span class="free">Kostenlos</span><span class="plat">iPad · Android · Win</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">iMovie</div>
+        <div class="tool-desc">Apple-Ökosystem, intuitiv, stabil. Keine Anmeldung. Idealer Einstieg für Primarstufe.</div>
+        <div class="tool-meta"><span class="free">Kostenlos</span><span class="plat">iPad · Mac</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Clipchamp</div>
+        <div class="tool-desc">Browser-basiert, direkt in M365 integriert. Für unsere Schule mit M365 optimal.</div>
+        <div class="tool-meta"><span class="free">Mit M365</span><span class="plat">Browser · Win</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Stop Motion Studio</div>
+        <div class="tool-desc">Stop-Motion und Legetechnik kindgerecht und sofort einsetzbar. Sehr motivierend.</div>
+        <div class="tool-meta"><span class="free">Basis gratis</span><span class="plat">iPad · Android</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">PowerPoint (Video)</div>
+        <div class="tool-desc">Folien + Sprachaufnahme = Erklärvideo. Bekannte Oberfläche, kein Zusatztool nötig.</div>
+        <div class="tool-meta"><span class="free">Mit M365</span><span class="plat">iPad · Win · Mac</span></div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 13px; color: var(--text3); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .9rem;">📤 Veröffentlichung — nach Datenschutz bewertet</h3>
+    <div class="tool-grid" style="margin-bottom: 2.5rem;">
+      <div class="tool-card" style="border-color: rgba(176,125,32,.4);">
+        <div class="tool-name">YouTube <span style="font-size:10px; color: var(--amber);">⚠ nicht gelistet</span></div>
+        <div class="tool-desc">Weit verbreitet. Zwingend «nicht gelistet» — nie «öffentlich» für Schulvideos mit SuS.</div>
+        <div class="tool-meta"><span class="free">Kostenlos</span><span class="plat">Browser</span></div>
+      </div>
+      <div class="tool-card" style="border-color: rgba(42,125,111,.35);">
+        <div class="tool-name">Microsoft Stream ✓</div>
+        <div class="tool-desc">Schulintern, DSGVO-konform bei korrekter M365-Konfiguration. Empfehlung für unsere Schule.</div>
+        <div class="tool-meta"><span class="free">Mit M365</span><span class="plat">Browser</span></div>
+      </div>
+      <div class="tool-card" style="border-color: rgba(42,125,111,.35);">
+        <div class="tool-name">Schulserver / Nextcloud ✓</div>
+        <div class="tool-desc">Vollständige Datenkontrolle. Datenschutzrechtlich optimal. Etwas mehr Aufwand in der Verwaltung.</div>
+        <div class="tool-meta"><span class="free">Schulinfrastruktur</span><span class="plat">Browser</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Padlet (Video)</div>
+        <div class="tool-desc">Übersichtlich, passwortgeschützt möglich. Für kleinere Projekte und Elternkommunikation geeignet.</div>
+        <div class="tool-meta"><span class="paid">Freemium</span><span class="plat">Browser</span></div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 13px; color: var(--text3); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .9rem;">🎵 Lizenzfreie Ressourcen für Schulvideos</h3>
+    <div class="tool-grid">
+      <div class="tool-card">
+        <div class="tool-name">YouTube Audio Library</div>
+        <div class="tool-desc">Musik und Sounds für schulische Videos kostenlos und lizenzkonform. Erste Wahl.</div>
+        <div class="tool-meta"><span class="free">CC / frei</span><span class="plat">Browser</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Pixabay / Pexels</div>
+        <div class="tool-desc">Fotos und Videoclips unter CC0 — keine Namensnennung nötig. Ideal für Thumbnails.</div>
+        <div class="tool-meta"><span class="free">CC0</span><span class="plat">Browser</span></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Freesound.org</div>
+        <div class="tool-desc">CC-lizenzierte Soundeffekte. Namensnennung oft nötig — im Abspann angeben.</div>
+        <div class="tool-meta"><span class="free">CC-lizenziert</span><span class="plat">Browser</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DATENSCHUTZ -->
+<section id="datenschutz">
+  <div class="container">
+    <div class="section-eyebrow">Recht & Datenschutz</div>
+    <h2>Was bei der <em>Ausgangssituation</em> rechtlich gilt</h2>
+    <p class="section-intro">Direkt auf die Situation der Kollegin bezogen: Drei rechtliche Dimensionen, die beim Veröffentlichen von Schulvideos auf YouTube relevant sind.</p>
+
+    <div class="three-col" style="margin-bottom: 2.5rem;">
+      <div class="card" style="border-top: 2px solid #b43232;">
+        <div class="card-icon">🔒</div>
+        <h3>Persönlichkeitsschutz</h3>
+        <p>Minderjährige dürfen ohne <strong>schriftliche elterliche Einwilligung</strong> nicht auf öffentlich zugänglichen Plattformen erscheinen — auch nicht «nicht gelistet» auf YouTube.</p>
+        <span class="tag" style="background: rgba(180,50,50,.1); color: #b43232;">Zwingend beachten</span>
+      </div>
+      <div class="card" style="border-top: 2px solid var(--amber);">
+        <div class="card-icon">©️</div>
+        <h3>Urheberrecht</h3>
+        <p>Musik, Bilder und Texte im Film sind standardmässig geschützt. Das gilt auch bei schulischer Nutzung sobald das Video online gestellt wird. Nur CC-Materialien oder eigene Werke.</p>
+        <span class="tag tag-amber">Musik & Bilder prüfen</span>
+      </div>
+      <div class="card" style="border-top: 2px solid var(--blue);">
+        <div class="card-icon">🌐</div>
+        <h3>Plattformwahl</h3>
+        <p>YouTube ist ein US-Unternehmen. Daten von Minderjährigen können zur Profilbildung genutzt werden. Schulinterne Lösungen (MS Stream, Nextcloud) sind klar zu bevorzugen.</p>
+        <span class="tag tag-blue">Alternativen prüfen</span>
+      </div>
+    </div>
+
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--rlg); padding: 1.75rem;">
+      <h3 style="font-family: var(--serif); font-size: 1.2rem; color: var(--ink); margin-bottom: 1.25rem; font-weight: 400;">Häufige Fragen aus dem Team</h3>
+      <div id="faq">
+        <div class="acc-item">
+          <div class="acc-head" onclick="openAcc(this)">Brauche ich für alle SuS eine Einwilligung? <span class="acc-arrow">▾</span></div>
+          <div class="acc-body"><div class="acc-inner">Ja — für jede Schülerin und jeden Schüler, die im Video sichtbar oder hörbar sind, braucht es eine schriftliche Einwilligung der Erziehungsberechtigten. Wer keine gibt, arbeitet gleichwertig hinter der Kamera (Regie, Ton, Schnitt). Das ist kein Ausschluss, sondern eine andere Rolle.</div></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head" onclick="openAcc(this)">Was bedeutet «nicht gelistet» auf YouTube wirklich? <span class="acc-arrow">▾</span></div>
+          <div class="acc-body"><div class="acc-inner">«Nicht gelistet» heisst: nicht in der Suche auffindbar, aber jede Person mit dem direkten Link kann das Video abspielen — ohne Anmeldung. Es ist also nicht wirklich privat. Wer den Link weiterleitet, gibt vollen Zugang weiter. Für maximale Sicherheit: privates Video + Zugang per E-Mail-Einladung, oder schulinterne Plattform nutzen.</div></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head" onclick="openAcc(this)">Dürfen SuS bekannte Musik im Schulvideo verwenden? <span class="acc-arrow">▾</span></div>
+          <div class="acc-body"><div class="acc-inner">Für rein schulinterne Vorführungen (kein Upload, nur im Klassenzimmer) ist die Rechtslage entspannter. Sobald das Video online gestellt wird — auch «nicht gelistet» — gelten normale Urheberrechtsregeln. Kommerzielle Musik ohne Lizenz ist dann eine Verletzung. Empfehlung: immer CC-Musik oder YouTube Audio Library verwenden.</div></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head" onclick="openAcc(this)">Was machen wir mit den bereits hochgeladenen Videos? <span class="acc-arrow">▾</span></div>
+          <div class="acc-body"><div class="acc-inner">Sofortmassnahmen: (1) Sichtbarkeit auf «nicht gelistet» setzen. (2) Nachträglich schriftliche Einwilligungen der Eltern einholen. (3) Musik auf Lizenz prüfen — falls problematisch, Video privat schalten oder neu vertonen. Es geht nicht um Schuldzuweisung, sondern um die richtige Lösung für alle Beteiligten. Als PICTS kann ich hier konkret helfen.</div></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head" onclick="openAcc(this)">Welche Plattform empfehle ich als PICTS konkret? <span class="acc-arrow">▾</span></div>
+          <div class="acc-body"><div class="acc-inner">Erste Wahl: Microsoft Stream (wenn M365 an der Schule vorhanden) oder der kantonale Schulserver. Zweite Wahl: YouTube «nicht gelistet» mit schriftlichen Einwilligungen. Nie: TikTok, Instagram, öffentliches YouTube. Entscheidend ist, dass die Schule eine klare, einheitliche Haltung entwickelt — nicht jede Lehrperson individuell entscheiden lässt.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAMTRANSFER -->
+<section id="team" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-eyebrow">Transfer ins Team</div>
+    <h2>So trage ich die <em>Erkenntnisse</em> weiter</h2>
+    <p class="section-intro">Eine der zentralen Fragen der Aufgabenstellung: Wie gelangen die Erkenntnisse ins restliche Schulteam? Hier ist mein konkreter Plan.</p>
+
+    <div class="reflexion-wrap" style="margin-bottom: 2rem;">
+      <div class="reflexion-head" style="background: var(--teal);">
+        <div class="reflexion-head-icon">🎯</div>
+        <h3>Meine persönliche Haltung zum Teamtransfer</h3>
+      </div>
+      <div class="reflexion-body">
+        <p>Als PICTS ist es meine Aufgabe, nicht nur selbst Bescheid zu wissen, sondern dieses Wissen <em>nutzbar</em> zu machen — für Kolleginnen und Kollegen, die vielleicht weniger Zeit haben, sich mit diesen Fragen zu beschäftigen. Dabei ist mir eine Sache wichtig: Der Transfer soll <strong>nie belehrend</strong> wirken. Die Kollegin mit dem Filmprojekt hat etwas Wertvolles gemacht. Das muss als Ausgangspunkt sichtbar bleiben.</p>
+        <p>Mein Ansatz: Zuerst das Gespräch suchen, dann Werkzeuge anbieten — nicht umgekehrt.</p>
+      </div>
+    </div>
+
+    <div class="transfer-cards">
+      <div class="transfer-card" data-num="1">
+        <h3>Kurzer Input an der nächsten Teamsitzung</h3>
+        <p>10-minütiger Überblick zum Thema «Video im Unterricht». Nicht als Kritik an der Situation, sondern als Anlass für eine Teamdiskussion: Wie wollen wir als Schule damit umgehen?</p>
+        <div class="tl">Nächste Sitzung · ca. 10 Min.</div>
+      </div>
+      <div class="transfer-card" data-num="2">
+        <h3>Einseitiges Merkblatt für alle LP</h3>
+        <p>Eine A4-Seite mit den wichtigsten Punkten: Videotypen, Einwilligungsformular, Datenschutz-Entscheidbaum, empfohlene Tools. Zum Ausdrucken und Aufhängen — oder als PDF im Schulordner.</p>
+        <div class="tl">Bis nächsten Monat · digital + print</div>
+      </div>
+      <div class="transfer-card" data-num="3">
+        <h3>Vorlage: Elterneinwilligungsformular</h3>
+        <p>Ich erstelle ein einfaches, rechtssicheres Formular, das alle LP für zukünftige Medienprojekte verwenden können. Einmal erledigt, für alle nutzbar. Mit opt-in und opt-out-Option.</p>
+        <div class="tl">Einmalig erstellen · dauerhaft nutzbar</div>
+      </div>
+    </div>
+
+    <div class="info-box info-box-teal" style="margin-top: .5rem;">
+      <strong>Zusatz:</strong> Diese Website selbst kann ich an der Teamsitzung zeigen und als Nachschlagewerk auf dem Schulserver ablegen — so sind alle Informationen an einem Ort gebündelt und jederzeit zugänglich.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESSOURCEN -->
+<section id="ressourcen">
+  <div class="container">
+    <div class="section-eyebrow">Weiterführende Ressourcen</div>
+    <h2>Zum Vertiefen & <em>Weiterlesen</em></h2>
+    <div class="resource-grid">
+      <a href="https://www.zebis.ch" target="_blank" class="resource-card">
+        <div class="res-cat">Unterrichtsmaterial</div>
+        <div class="res-title">zebis.ch</div>
+        <div class="res-desc">Schweizer Plattform für LP-Materialien, viele Videoprojekte für Primarstufe.</div>
+        <div class="res-link">zebis.ch ↗</div>
+      </a>
+      <a href="https://www.srf.ch/myschool" target="_blank" class="resource-card">
+        <div class="res-cat">Inputvideos</div>
+        <div class="res-title">SRF mySchool</div>
+        <div class="res-desc">Lehrfilme des Schweizer Fernsehens — kostenlos, LP21-aligned.</div>
+        <div class="res-link">srf.ch/myschool ↗</div>
+      </a>
+      <a href="https://www.imedias.ch" target="_blank" class="resource-card">
+        <div class="res-cat">Medienbildung Aargau</div>
+        <div class="res-title">imedias.ch</div>
+        <div class="res-desc">Kompetenzzentrum für Medienpädagogik und ICT-Integration (Aargau).</div>
+        <div class="res-link">imedias.ch ↗</div>
+      </a>
+      <a href="https://www.lehrplan21.ch" target="_blank" class="resource-card">
+        <div class="res-cat">Lehrplan</div>
+        <div class="res-title">Lehrplan 21 — MI</div>
+        <div class="res-desc">Offizielle Kompetenzformulierungen für Medien und Informatik.</div>
+        <div class="res-link">lehrplan21.ch ↗</div>
+      </a>
+      <a href="https://creativecommons.org/licenses/?lang=de" target="_blank" class="resource-card">
+        <div class="res-cat">Urheberrecht</div>
+        <div class="res-title">Creative Commons</div>
+        <div class="res-desc">Erklärung aller CC-Lizenztypen — wichtig für Musik und Bilder im Video.</div>
+        <div class="res-link">creativecommons.org ↗</div>
+      </a>
+      <a href="https://studio.youtube.com" target="_blank" class="resource-card">
+        <div class="res-cat">Plattform</div>
+        <div class="res-title">YouTube Studio</div>
+        <div class="res-desc">Sichtbarkeitseinstellungen verwalten, Kommentare moderieren.</div>
+        <div class="res-link">studio.youtube.com ↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <div class="footer-brand">Video im Unterricht</div>
+  <p class="footer-sub">Lernprodukt · PICTS-Lehrgang FHNW · Challenge 2 · Thema: Video als Unterrichtsmedium</p>
+  <p class="footer-meta">Sascha Lüscher · Primarschule Rothrist · 2026</p>
+</footer>
+
+<script>
+  function openAcc(el) {
+    const item = el.closest('.acc-item');
+    const body = item.querySelector('.acc-body');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.acc-body').style.maxHeight = null;
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+
+  // Nav smooth scroll + offset
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 68, behavior: 'smooth' }); }
+    });
+  });
+
+  // Nav active highlight
+  const secs = document.querySelectorAll('section[id], div[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    links.forEach(a => {
+      const match = a.getAttribute('href') === '#' + cur;
+      a.classList.toggle('active', match);
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
